@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etch A Sketch</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f4f4f4;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      text-align: center;
+    }
+    canvas {
+      border: 6px solid #cc0000;
+      border-radius: 12px;
+      background-color: #faf0e6;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      display: block;
+      margin: 0 auto 12px;
+    }
+    .instructions {
+      max-width: 580px;
+      margin: 0 auto;
+      color: #333;
+      line-height: 1.5;
+    }
+    .controls {
+      font-weight: bold;
+      color: #cc0000;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Etch A Sketch</h1>
+    <canvas id="etchCanvas" width="640" height="420"></canvas>
+    <div class="instructions">
+      Use the keyboard to draw:
+      <div class="controls">Arrow Up / Arrow Down = wheel 1</div>
+      <div class="controls">A / D = wheel 2</div>
+      Press <span style="font-weight:bold;">Space</span> to clear the screen.
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('etchCanvas');
+    const ctx = canvas.getContext('2d');
+    const step = 5;
+    let x = canvas.width / 2;
+    let y = canvas.height / 2;
+    let drawing = true;
+
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#000';
+
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x, y);
+    ctx.stroke();
+
+    function clearCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      x = canvas.width / 2;
+      y = canvas.height / 2;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.stroke();
+    }
+
+    function drawTo(newX, newY) {
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(newX, newY);
+      ctx.stroke();
+      x = newX;
+      y = newY;
+    }
+
+    window.addEventListener('keydown', (event) => {
+      let newX = x;
+      let newY = y;
+
+      if (event.key === 'ArrowUp') {
+        newY = Math.max(0, y - step);
+      } else if (event.key === 'ArrowDown') {
+        newY = Math.min(canvas.height, y + step);
+      } else if (event.key.toLowerCase() === 'a') {
+        newX = Math.max(0, x - step);
+      } else if (event.key.toLowerCase() === 'd') {
+        newX = Math.min(canvas.width, x + step);
+      } else if (event.code === 'Space') {
+        event.preventDefault();
+        clearCanvas();
+        return;
+      } else {
+        return;
+      }
+
+      event.preventDefault();
+      drawTo(newX, newY);
+    });
+  </script>
+</body>
+</html>

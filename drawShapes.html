@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Draw Circles and Squares</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #f0f0f0;
+    }
+    canvas {
+      border: 1px solid #ccc;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="shapeCanvas" width="500" height="300"></canvas>
+  <script>
+    const canvas = document.getElementById('shapeCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function drawCircle(x, y, radius, fillStyle, strokeStyle) {
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fillStyle = fillStyle;
+      ctx.fill();
+      ctx.strokeStyle = strokeStyle;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+
+    function drawSquare(x, y, size, fillStyle, strokeStyle) {
+      ctx.beginPath();
+      ctx.rect(x, y, size, size);
+      ctx.fillStyle = fillStyle;
+      ctx.fill();
+      ctx.strokeStyle = strokeStyle;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+
+    drawCircle(100, 100, 50, '#4a90e2', '#003f7f');
+    drawCircle(250, 100, 40, '#f5a623', '#a86c00');
+
+    drawSquare(100, 180, 80, '#50e3c2', '#117661');
+    drawSquare(240, 170, 90, '#bd10e0', '#780c9f');
+  </script>
+</body>
+</html>
